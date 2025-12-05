@@ -2,8 +2,8 @@ name: 'KubeLinter reporter'
 description: 'Make a report for KubeLinter results'
 
 branding:
-  icon: settings
-  color: blue
+  icon: 'settings'
+  color: 'blue'
 
 inputs:
   file:
@@ -14,7 +14,7 @@ inputs:
     description: |-
       Show references to filenames that have errors in the report
     default: 'true'
-  mode:
+  modes:
     required: false
     description: |-
       A multi-line input with the following values:
@@ -29,6 +29,10 @@ inputs:
     required: false
     description: 'Fail the action if errors are found on the report'
     default: 'false'
+  comment-pr-on-success:
+    required: false
+    description: Comment on PR even if there are no findings
+    default: 'true'
 runs:
-  using: 'node16'
-  main: 'dist/index.js'
+  using: node20
+  main: dist/index.js
